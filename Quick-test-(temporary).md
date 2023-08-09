@@ -27,7 +27,7 @@ python3 ./download_data_set.py
 cd ../mnist_cnn/
 CXXFLAGS="-static" make
 ./mnist_cnn
-[SEMGFAULT IN CASE OF CONTAINER ON M2 MAC]
+<< SEMGFAULT HERE IN CASE OF CONTAINER ON M2 MAC >>
 ```
 
 ## OLD
