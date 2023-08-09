@@ -2,6 +2,7 @@
 
 - mlpack
 ```bash
+cd ~
 apt-get update
 apt-get install vim git gcc g++ cmake make libopenblas-dev -y
 git clone https://github.com/mlpack/mlpack.git
@@ -16,6 +17,7 @@ make install
 
 - mlpack model (this repo)
 ```bash
+cd ~
 apt-get install wget curl -y
 git clone https://github.com/shsym/mlpack_models.git
 cd mlpack_models
