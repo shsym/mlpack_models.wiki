@@ -15,6 +15,21 @@ make -j 3
 make install
 ```
 
+- mlpack example
+```bash
+git clone https://github.com/shsym/mlpack_examples.git
+cd mlpack_examples/
+git checkout static_link
+cd tools/
+apt install python3-pip -y
+python3 -m pip install tqdm requests
+python3 ./download_data_set.py
+cd ../mnist_cnn/
+CXXFLAGS="-static" make
+
+```
+
+## OLD
 - mlpack model (this repo)
 ```bash
 cd ~
