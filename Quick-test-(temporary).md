@@ -1,0 +1,36 @@
+## How to build mlpack and mlpack model in ARM
+
+- mlpack
+```bash
+apt-get update
+apt-get install vim git gcc g++ cmake make libopenblas-dev -y
+git clone https://github.com/mlpack/mlpack.git
+cd mlpack
+sed -i 's/;gfortran;quadmath/;gfortran/g' CMake/FindArmadillo.cmake
+apt-get install r-base-dev -y
+ln -s /usr/lib/aarch64-linux-gnu/libgfortran.so.5 /usr/lib/aarch64-linux-gnu/libgfortran.so
+cmake -DDOWNLOAD_DEPENDENCIES=ON -DBUILD_SHARED_LIBS=OFF -DBLAS_LIBRARIES:FILEPATH="/usr/lib/aarch64-linux-gnu/openblas-pthread/libopenblas.a" -DLAPACK_LIBRARIES:FILEPATH="/usr/lib/aarch64-linux-gnu/openblas-pthread/libopenblas.a" .
+make -j 3
+make install
+```
+
+- mlpack model (this repo)
+```bash
+apt-get install wget curl -y
+git clone https://github.com/shsym/mlpack_models.git
+cd mlpack_models
+git checkout 
+mkdir -p Downloads
+cd Downloads
+wget https://boostorg.jfrog.io/artifactory/main/release/1.74.0/source/boost_1_74_0.tar.gz
+tar -xf boost_1_74_0.tar.gz
+cd boost_1_74_0
+./bootstrap.sh
+./b2 link=static
+./b2 link=static runtime-link=static stage
+./b2 link=static runtime-link=static install --prefix=/usr/lib/aarch64-linux-gnu/
+cd ../..
+cmake -DBUILD_SHARED_LIBS=OFF -DBLAS_LIBRARIES:FILEPATH="/usr/lib/aarch64-linux-gnu/openblas-pthread/libopenblas.a" -DLAPACK_LIBRARIES:FILEPATH="/usr/lib/aarch64-linux-gnu/openblas-pthread/libopenblas.a" OpenMP_CXX_LIBRARIES="/usr/lib/gcc/aarch64-linux-gnu/11/libgomp.a;/usr/lib/aarch64-linux-gnu/libpthread.a" .
+make
+bin/models_test
+```
