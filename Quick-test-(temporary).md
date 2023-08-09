@@ -31,7 +31,7 @@ cd ../
 
 - Simple mnist cnn
 ```bash
-mnist_cnn/
+cd ~/mlpack_examples/mnist_cnn/
 CXXFLAGS="-static" make
 ./mnist_cnn
 
@@ -40,7 +40,7 @@ CXXFLAGS="-static" make
 
 - cifar10 CNN (CIFAR: 230 MB)
 ```bash
-cd cifar10_cnn
+cd ~/mlpack_examples/cifar10_cnn
 CXXFLAGS="-static" make
 ./cifar_eval
 ```
