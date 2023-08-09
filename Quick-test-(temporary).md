@@ -26,11 +26,23 @@ cd tools/
 apt install python3-pip -y
 python3 -m pip install tqdm requests
 python3 ./download_data_set.py
-cd ../mnist_cnn/
+cd ../
+```
+
+- Simple mnist cnn
+```bash
+mnist_cnn/
 CXXFLAGS="-static" make
 ./mnist_cnn
 
 [[ SOME OUTPUT GOES HERE: ONLY DATA LOADING AND TESTING, NOT TRAINING ]]
+```
+
+- cifar10 CNN (CIFAR: 230 MB)
+```bash
+cd cifar10_cnn
+CXXFLAGS="-static" make
+./cifar_eval
 ```
 
 ## OLD
