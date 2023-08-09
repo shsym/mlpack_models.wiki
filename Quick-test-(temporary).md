@@ -18,6 +18,7 @@ make install
 
 - mlpack example
 ```bash
+cd ~
 git clone https://github.com/shsym/mlpack_examples.git
 cd mlpack_examples/
 git checkout static_link
