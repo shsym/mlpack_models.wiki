@@ -42,6 +42,9 @@ CXXFLAGS="-static" make
 ```bash
 cd ~/mlpack_examples/cifar10_cnn
 CXXFLAGS="-static" make
+echo "Training..."
+./cifar_train
+echo "Eval..."
 ./cifar_eval
 ```
 
