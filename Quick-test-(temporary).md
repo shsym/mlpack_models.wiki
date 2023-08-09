@@ -26,7 +26,8 @@ python3 -m pip install tqdm requests
 python3 ./download_data_set.py
 cd ../mnist_cnn/
 CXXFLAGS="-static" make
-
+./mnist_cnn
+[SEMGFAULT IN CASE OF CONTAINER ON M2 MAC]
 ```
 
 ## OLD
