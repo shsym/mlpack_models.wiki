@@ -1,6 +1,7 @@
 ## How to build mlpack and mlpack model in ARM
 
 - mlpack
+  - During the installation: 2. America -> 106. New_York
 ```bash
 cd ~
 apt-get update
