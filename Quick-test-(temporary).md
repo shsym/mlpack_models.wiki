@@ -28,7 +28,7 @@ cd ../mnist_cnn/
 CXXFLAGS="-static" make
 ./mnist_cnn
 
-[[ SEMGFAULT HERE IN CASE OF CONTAINER ON M2 MAC ]]
+[[ SOME OUTPUT GOES HERE: ONLY DATA LOADING AND TESTING, NOT TRAINING ]]
 ```
 
 ## OLD
